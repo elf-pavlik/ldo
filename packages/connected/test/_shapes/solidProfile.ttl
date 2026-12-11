@@ -1,0 +1,194 @@
+PREFIX acl: <http://www.w3.org/ns/auth/acl#>
+PREFIX cert: <http://www.w3.org/ns/auth/cert#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX ldp: <http://www.w3.org/ns/ldp#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schem: <http://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX solid: <http://www.w3.org/ns/solid/terms#>
+PREFIX sp: <http://www.w3.org/ns/pim/space#>
+PREFIX srs: <https://shaperepo.com/schemas/solidProfile#>
+PREFIX vcard: <http://www.w3.org/2006/vcard/ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+srs:SolidProfileShape a sh:NodeShape ;
+  sh:targetClass foaf:Person ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:in ( schem:Person foaf:Person ) ;
+    sh:minCount 1 ;
+    sh:description "Defines the node as a Person (from Schema.org) | Defines the node as a Person (from foaf)" ;
+  ], [
+    sh:path vcard:fn ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:description "The formatted name of a person. Example: John Smith" ;
+  ], [
+    sh:path foaf:name ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:description "An alternate way to define a person's name." ;
+  ], [
+    sh:path vcard:hasAddress ;
+    sh:node srs:AddressShape ;
+    sh:description "The person's street address." ;
+  ], [
+    sh:path vcard:hasEmail ;
+    sh:node srs:EmailShape ;
+    sh:description "The person's email." ;
+  ], [
+    sh:path vcard:hasPhoto ;
+    sh:nodeKind sh:IRI ;
+    sh:maxCount 1 ;
+    sh:description "A link to the person's photo" ;
+  ], [
+    sh:path foaf:img ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:description "Photo link but in string form" ;
+  ], [
+    sh:path vcard:hasTelephone ;
+    sh:node srs:PhoneNumberShape ;
+    sh:description "Person's telephone number" ;
+  ], [
+    sh:path vcard:phone ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:description "An alternative way to define a person's telephone number using a string" ;
+  ], [
+    sh:path vcard:organization-name ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:description "The name of the organization with which the person is affiliated" ;
+  ], [
+    sh:path vcard:role ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:description "The name of the person's role in their organization" ;
+  ], [
+    sh:path acl:trustedApp ;
+    sh:node srs:TrustedAppShape ;
+    sh:description "A list of app origins that are trusted by this user" ;
+  ], [
+    sh:path cert:key ;
+    sh:node srs:RSAPublicKeyShape ;
+    sh:description "A list of RSA public keys that are associated with private keys the user holds." ;
+  ], [
+    sh:path ldp:inbox ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:description "The user's LDP inbox to which apps can post notifications" ;
+  ], [
+    sh:path sp:preferencesFile ;
+    sh:nodeKind sh:IRI ;
+    sh:maxCount 1 ;
+    sh:description "The user's preferences" ;
+  ], [
+    sh:path sp:storage ;
+    sh:nodeKind sh:IRI ;
+    sh:description "The location of a Solid storage server related to this WebId" ;
+  ], [
+    sh:path solid:account ;
+    sh:nodeKind sh:IRI ;
+    sh:maxCount 1 ;
+    sh:description "The user's account" ;
+  ], [
+    sh:path solid:privateTypeIndex ;
+    sh:nodeKind sh:IRI ;
+    sh:description "A registry of all types used on the user's Pod (for private access only)" ;
+  ], [
+    sh:path solid:publicTypeIndex ;
+    sh:nodeKind sh:IRI ;
+    sh:description "A registry of all types used on the user's Pod (for public access)" ;
+  ], [
+    sh:path foaf:knows ;
+    sh:node srs:SolidProfileShape ;
+    sh:description "A list of WebIds for all the people this user knows." ;
+  ] .
+
+srs:AddressShape a sh:NodeShape ;
+  sh:property [
+    sh:path vcard:country-name ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:description "The name of the user's country of residence" ;
+  ], [
+    sh:path vcard:locality ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:description "The name of the user's locality (City, Town etc.) of residence" ;
+  ], [
+    sh:path vcard:postal-code ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:description "The user's postal code" ;
+  ], [
+    sh:path vcard:region ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:description "The name of the user's region (State, Province etc.) of residence" ;
+  ], [
+    sh:path vcard:street-address ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:description "The user's street address" ;
+  ] .
+
+srs:EmailShape a sh:NodeShape ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:in ( vcard:Dom vcard:Home vcard:ISDN vcard:Internet vcard:Intl vcard:Label vcard:Parcel vcard:Postal vcard:Pref vcard:Work vcard:X400 ) ;
+    sh:maxCount 1 ;
+    sh:description "The type of email." ;
+  ], [
+    sh:path vcard:value ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:description "The value of an email as a mailto link (Example <mailto:jane@example.com>)" ;
+  ] .
+
+srs:PhoneNumberShape a sh:NodeShape ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:in ( vcard:Dom vcard:Home vcard:ISDN vcard:Internet vcard:Intl vcard:Label vcard:Parcel vcard:Postal vcard:Pref vcard:Work vcard:X400 ) ;
+    sh:maxCount 1 ;
+    sh:description "They type of Phone Number" ;
+  ], [
+    sh:path vcard:value ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:description "The value of a phone number as a tel link (Example <tel:555-555-5555>)" ;
+  ] .
+
+srs:TrustedAppShape a sh:NodeShape ;
+  sh:property [
+    sh:path acl:mode ;
+    sh:in ( acl:Append acl:Control acl:Read acl:Write ) ;
+    sh:minCount 1 ;
+    sh:description "The level of access provided to this origin" ;
+  ], [
+    sh:path acl:origin ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:description "The app origin the user trusts" ;
+  ] .
+
+srs:RSAPublicKeyShape a sh:NodeShape ;
+  sh:property [
+    sh:path cert:modulus ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:description "RSA Modulus" ;
+  ], [
+    sh:path cert:exponent ;
+    sh:datatype xsd:integer ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:description "RSA Exponent" ;
+  ] .

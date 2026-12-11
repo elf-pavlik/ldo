@@ -1,5 +1,4 @@
 import type { ContextDefinition } from "jsonld";
-import type { Schema } from "shexj";
 import type { LdoJsonldContext } from "../src/LdoJsonldContext";
 import type { LdSet } from "../src/index";
 
@@ -23,11 +22,6 @@ export type PatientShape = {
   isHappy?: boolean;
   roommate?: LdSet<PatientShape>;
 };
-
-// No need to fully define the schema because this library doesn't use it
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore
-export const patientSchema: Schema = {};
 
 export const patientUnnestedContext: ContextDefinition = {
   type: {

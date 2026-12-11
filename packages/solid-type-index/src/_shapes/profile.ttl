@@ -1,0 +1,15 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX solid: <http://www.w3.org/ns/solid/terms#>
+PREFIX srs: <https://shaperepo.com/schemas/solidProfile#>
+
+srs:TypeIndexProfile a sh:NodeShape ;
+  sh:property [
+    sh:path solid:privateTypeIndex ;
+    sh:nodeKind sh:IRI ;
+    sh:description "A registry of all types used on the user's Pod (for private access only)" ;
+  ], [
+    sh:path solid:publicTypeIndex ;
+    sh:nodeKind sh:IRI ;
+    sh:description "A registry of all types used on the user's Pod (for public access)" ;
+  ] .

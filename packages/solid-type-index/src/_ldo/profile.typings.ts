@@ -15,13 +15,9 @@ export interface TypeIndexProfile {
   /**
    * A registry of all types used on the user's Pod (for private access only)
    */
-  privateTypeIndex?: LdSet<{
-    "@id": string;
-  }>;
+  privateTypeIndex?: LdSet<{ "@id": string }>;
   /**
    * A registry of all types used on the user's Pod (for public access)
    */
-  publicTypeIndex?: LdSet<{
-    "@id": string;
-  }>;
+  publicTypeIndex?: LdSet<{ "@id": string }>;
 }

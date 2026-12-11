@@ -1,0 +1,36 @@
+PREFIX ex: <https://example.com/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+ex:PostSh a sh:NodeShape ;
+  rdfs:comment "A post to a social media platform, including blog posts, tweets, Facebook posts, etc." ;
+  rdfs:label "SocialMediaPost" ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:in ( schema:SocialMediaPosting schema:CreativeWork schema:Thing ) ;
+    sh:minCount 1 ;
+  ], [
+    sh:path schema:articleBody ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:description "The actual body of the article." ;
+  ], [
+    sh:path schema:uploadDate ;
+    sh:datatype xsd:date ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:description "Date when this media object was uploaded to this site." ;
+  ], [
+    sh:path schema:image ;
+    sh:nodeKind sh:IRI ;
+    sh:maxCount 1 ;
+    sh:description "A media object that encodes this CreativeWork. This property is a synonym for encoding." ;
+  ], [
+    sh:path schema:publisher ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 1 ;
+    sh:description "The publisher of the creative work." ;
+  ] .

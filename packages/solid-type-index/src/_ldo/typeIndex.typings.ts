@@ -15,14 +15,7 @@ export interface TypeIndexDocument {
   /**
    * Defines the node as a TypeIndex | Defines the node as a Listed Document
    */
-  type: LdSet<
-    | {
-        "@id": "TypeIndex";
-      }
-    | {
-        "@id": "ListedDocument";
-      }
-  >;
+  type: LdSet<{ "@id": "TypeIndex" } | { "@id": "ListedDocument" }>;
 }
 
 /**
@@ -34,25 +27,17 @@ export interface TypeRegistration {
   /**
    * Defines this node as a Type Registration
    */
-  type: {
-    "@id": "TypeRegistration";
-  };
+  type: { "@id": "TypeRegistration" };
   /**
    * The class of object at this type.
    */
-  forClass: {
-    "@id": string;
-  };
+  forClass: { "@id": string };
   /**
    * A specific resource that contains the class.
    */
-  instance?: LdSet<{
-    "@id": string;
-  }>;
+  instance?: LdSet<{ "@id": string }>;
   /**
    * Containers that contain resources with the class.
    */
-  instanceContainer?: LdSet<{
-    "@id": string;
-  }>;
+  instanceContainer?: LdSet<{ "@id": string }>;
 }

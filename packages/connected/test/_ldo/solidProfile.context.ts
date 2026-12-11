@@ -1,459 +1,185 @@
-import { LdoJsonldContext } from "@ldo/ldo";
+import type { LdoJsonldContext } from "@ldo/ldo";
 
 /**
  * =============================================================================
- * solidProfileContext: JSONLD Context for solidProfile
+ * solidProfileContext: JSON-LD Context for solidProfile
  * =============================================================================
  */
 export const solidProfileContext: LdoJsonldContext = {
-  type: {
-    "@id": "@type",
+  "@version": "1.1",
+  acl: "http://www.w3.org/ns/auth/acl#",
+  cert: "http://www.w3.org/ns/auth/cert#",
+  foaf: "http://xmlns.com/foaf/0.1/",
+  ldp: "http://www.w3.org/ns/ldp#",
+  linkml: "https://w3id.org/linkml/",
+  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+  rdfs: "http://www.w3.org/2000/01/rdf-schema#",
+  schem: "http://schema.org/",
+  schema: "http://schema.org/",
+  sh: "http://www.w3.org/ns/shacl#",
+  solid: "http://www.w3.org/ns/solid/terms#",
+  sp: "http://www.w3.org/ns/pim/space#",
+  srs: "https://shaperepo.com/schemas/solidProfile#",
+  vcard: "http://www.w3.org/2006/vcard/ns#",
+  xsd: "http://www.w3.org/2001/XMLSchema#",
+  account: {
+    "@id": "http://www.w3.org/ns/solid/terms#account",
+    "@type": "@id",
   },
-  Person: {
-    "@id": "http://schema.org/Person",
-    "@context": {
-      type: {
-        "@id": "@type",
-      },
-      fn: {
-        "@id": "http://www.w3.org/2006/vcard/ns#fn",
-        "@type": "http://www.w3.org/2001/XMLSchema#string",
-      },
-      name: {
-        "@id": "http://xmlns.com/foaf/0.1/name",
-        "@type": "http://www.w3.org/2001/XMLSchema#string",
-      },
-      hasAddress: {
-        "@id": "http://www.w3.org/2006/vcard/ns#hasAddress",
-        "@type": "@id",
-        "@isCollection": true,
-      },
-      hasEmail: {
-        "@id": "http://www.w3.org/2006/vcard/ns#hasEmail",
-        "@type": "@id",
-        "@isCollection": true,
-      },
-      hasPhoto: {
-        "@id": "http://www.w3.org/2006/vcard/ns#hasPhoto",
-        "@type": "@id",
-      },
-      img: {
-        "@id": "http://xmlns.com/foaf/0.1/img",
-        "@type": "http://www.w3.org/2001/XMLSchema#string",
-      },
-      hasTelephone: {
-        "@id": "http://www.w3.org/2006/vcard/ns#hasTelephone",
-        "@type": "@id",
-        "@isCollection": true,
-      },
-      phone: {
-        "@id": "http://www.w3.org/2006/vcard/ns#phone",
-        "@type": "http://www.w3.org/2001/XMLSchema#string",
-      },
-      organizationName: {
-        "@id": "http://www.w3.org/2006/vcard/ns#organization-name",
-        "@type": "http://www.w3.org/2001/XMLSchema#string",
-      },
-      role: {
-        "@id": "http://www.w3.org/2006/vcard/ns#role",
-        "@type": "http://www.w3.org/2001/XMLSchema#string",
-      },
-      trustedApp: {
-        "@id": "http://www.w3.org/ns/auth/acl#trustedApp",
-        "@type": "@id",
-        "@isCollection": true,
-      },
-      key: {
-        "@id": "http://www.w3.org/ns/auth/cert#key",
-        "@type": "@id",
-        "@isCollection": true,
-      },
-      inbox: {
-        "@id": "http://www.w3.org/ns/ldp#inbox",
-        "@type": "@id",
-      },
-      preferencesFile: {
-        "@id": "http://www.w3.org/ns/pim/space#preferencesFile",
-        "@type": "@id",
-      },
-      storage: {
-        "@id": "http://www.w3.org/ns/pim/space#storage",
-        "@type": "@id",
-        "@isCollection": true,
-      },
-      account: {
-        "@id": "http://www.w3.org/ns/solid/terms#account",
-        "@type": "@id",
-      },
-      privateTypeIndex: {
-        "@id": "http://www.w3.org/ns/solid/terms#privateTypeIndex",
-        "@type": "@id",
-        "@isCollection": true,
-      },
-      publicTypeIndex: {
-        "@id": "http://www.w3.org/ns/solid/terms#publicTypeIndex",
-        "@type": "@id",
-        "@isCollection": true,
-      },
-      knows: {
-        "@id": "http://xmlns.com/foaf/0.1/knows",
-        "@type": "@id",
-        "@isCollection": true,
-      },
-    },
-  },
-  Person2: {
-    "@id": "http://xmlns.com/foaf/0.1/Person",
-    "@context": {
-      type: {
-        "@id": "@type",
-      },
-      fn: {
-        "@id": "http://www.w3.org/2006/vcard/ns#fn",
-        "@type": "http://www.w3.org/2001/XMLSchema#string",
-      },
-      name: {
-        "@id": "http://xmlns.com/foaf/0.1/name",
-        "@type": "http://www.w3.org/2001/XMLSchema#string",
-      },
-      hasAddress: {
-        "@id": "http://www.w3.org/2006/vcard/ns#hasAddress",
-        "@type": "@id",
-        "@isCollection": true,
-      },
-      hasEmail: {
-        "@id": "http://www.w3.org/2006/vcard/ns#hasEmail",
-        "@type": "@id",
-        "@isCollection": true,
-      },
-      hasPhoto: {
-        "@id": "http://www.w3.org/2006/vcard/ns#hasPhoto",
-        "@type": "@id",
-      },
-      img: {
-        "@id": "http://xmlns.com/foaf/0.1/img",
-        "@type": "http://www.w3.org/2001/XMLSchema#string",
-      },
-      hasTelephone: {
-        "@id": "http://www.w3.org/2006/vcard/ns#hasTelephone",
-        "@type": "@id",
-        "@isCollection": true,
-      },
-      phone: {
-        "@id": "http://www.w3.org/2006/vcard/ns#phone",
-        "@type": "http://www.w3.org/2001/XMLSchema#string",
-      },
-      organizationName: {
-        "@id": "http://www.w3.org/2006/vcard/ns#organization-name",
-        "@type": "http://www.w3.org/2001/XMLSchema#string",
-      },
-      role: {
-        "@id": "http://www.w3.org/2006/vcard/ns#role",
-        "@type": "http://www.w3.org/2001/XMLSchema#string",
-      },
-      trustedApp: {
-        "@id": "http://www.w3.org/ns/auth/acl#trustedApp",
-        "@type": "@id",
-        "@isCollection": true,
-      },
-      key: {
-        "@id": "http://www.w3.org/ns/auth/cert#key",
-        "@type": "@id",
-        "@isCollection": true,
-      },
-      inbox: {
-        "@id": "http://www.w3.org/ns/ldp#inbox",
-        "@type": "@id",
-      },
-      preferencesFile: {
-        "@id": "http://www.w3.org/ns/pim/space#preferencesFile",
-        "@type": "@id",
-      },
-      storage: {
-        "@id": "http://www.w3.org/ns/pim/space#storage",
-        "@type": "@id",
-        "@isCollection": true,
-      },
-      account: {
-        "@id": "http://www.w3.org/ns/solid/terms#account",
-        "@type": "@id",
-      },
-      privateTypeIndex: {
-        "@id": "http://www.w3.org/ns/solid/terms#privateTypeIndex",
-        "@type": "@id",
-        "@isCollection": true,
-      },
-      publicTypeIndex: {
-        "@id": "http://www.w3.org/ns/solid/terms#publicTypeIndex",
-        "@type": "@id",
-        "@isCollection": true,
-      },
-      knows: {
-        "@id": "http://xmlns.com/foaf/0.1/knows",
-        "@type": "@id",
-        "@isCollection": true,
-      },
-    },
-  },
-  fn: {
-    "@id": "http://www.w3.org/2006/vcard/ns#fn",
-    "@type": "http://www.w3.org/2001/XMLSchema#string",
-  },
-  name: {
-    "@id": "http://xmlns.com/foaf/0.1/name",
-    "@type": "http://www.w3.org/2001/XMLSchema#string",
-  },
+  countryName: "http://www.w3.org/2006/vcard/ns#country-name",
+  exponent: "http://www.w3.org/ns/auth/cert#exponent",
+  fn: "http://www.w3.org/2006/vcard/ns#fn",
   hasAddress: {
     "@id": "http://www.w3.org/2006/vcard/ns#hasAddress",
     "@type": "@id",
-    "@isCollection": true,
-  },
-  countryName: {
-    "@id": "http://www.w3.org/2006/vcard/ns#country-name",
-    "@type": "http://www.w3.org/2001/XMLSchema#string",
-  },
-  locality: {
-    "@id": "http://www.w3.org/2006/vcard/ns#locality",
-    "@type": "http://www.w3.org/2001/XMLSchema#string",
-  },
-  postalCode: {
-    "@id": "http://www.w3.org/2006/vcard/ns#postal-code",
-    "@type": "http://www.w3.org/2001/XMLSchema#string",
-  },
-  region: {
-    "@id": "http://www.w3.org/2006/vcard/ns#region",
-    "@type": "http://www.w3.org/2001/XMLSchema#string",
-  },
-  streetAddress: {
-    "@id": "http://www.w3.org/2006/vcard/ns#street-address",
-    "@type": "http://www.w3.org/2001/XMLSchema#string",
+    "@container": "@set",
   },
   hasEmail: {
     "@id": "http://www.w3.org/2006/vcard/ns#hasEmail",
     "@type": "@id",
-    "@isCollection": true,
-  },
-  Dom: {
-    "@id": "http://www.w3.org/2006/vcard/ns#Dom",
-    "@context": {
-      type: {
-        "@id": "@type",
-      },
-      value: {
-        "@id": "http://www.w3.org/2006/vcard/ns#value",
-        "@type": "@id",
-      },
-    },
-  },
-  Home: {
-    "@id": "http://www.w3.org/2006/vcard/ns#Home",
-    "@context": {
-      type: {
-        "@id": "@type",
-      },
-      value: {
-        "@id": "http://www.w3.org/2006/vcard/ns#value",
-        "@type": "@id",
-      },
-    },
-  },
-  ISDN: {
-    "@id": "http://www.w3.org/2006/vcard/ns#ISDN",
-    "@context": {
-      type: {
-        "@id": "@type",
-      },
-      value: {
-        "@id": "http://www.w3.org/2006/vcard/ns#value",
-        "@type": "@id",
-      },
-    },
-  },
-  Internet: {
-    "@id": "http://www.w3.org/2006/vcard/ns#Internet",
-    "@context": {
-      type: {
-        "@id": "@type",
-      },
-      value: {
-        "@id": "http://www.w3.org/2006/vcard/ns#value",
-        "@type": "@id",
-      },
-    },
-  },
-  Intl: {
-    "@id": "http://www.w3.org/2006/vcard/ns#Intl",
-    "@context": {
-      type: {
-        "@id": "@type",
-      },
-      value: {
-        "@id": "http://www.w3.org/2006/vcard/ns#value",
-        "@type": "@id",
-      },
-    },
-  },
-  Label: {
-    "@id": "http://www.w3.org/2006/vcard/ns#Label",
-    "@context": {
-      type: {
-        "@id": "@type",
-      },
-      value: {
-        "@id": "http://www.w3.org/2006/vcard/ns#value",
-        "@type": "@id",
-      },
-    },
-  },
-  Parcel: {
-    "@id": "http://www.w3.org/2006/vcard/ns#Parcel",
-    "@context": {
-      type: {
-        "@id": "@type",
-      },
-      value: {
-        "@id": "http://www.w3.org/2006/vcard/ns#value",
-        "@type": "@id",
-      },
-    },
-  },
-  Postal: {
-    "@id": "http://www.w3.org/2006/vcard/ns#Postal",
-    "@context": {
-      type: {
-        "@id": "@type",
-      },
-      value: {
-        "@id": "http://www.w3.org/2006/vcard/ns#value",
-        "@type": "@id",
-      },
-    },
-  },
-  Pref: {
-    "@id": "http://www.w3.org/2006/vcard/ns#Pref",
-    "@context": {
-      type: {
-        "@id": "@type",
-      },
-      value: {
-        "@id": "http://www.w3.org/2006/vcard/ns#value",
-        "@type": "@id",
-      },
-    },
-  },
-  Work: {
-    "@id": "http://www.w3.org/2006/vcard/ns#Work",
-    "@context": {
-      type: {
-        "@id": "@type",
-      },
-      value: {
-        "@id": "http://www.w3.org/2006/vcard/ns#value",
-        "@type": "@id",
-      },
-    },
-  },
-  X400: {
-    "@id": "http://www.w3.org/2006/vcard/ns#X400",
-    "@context": {
-      type: {
-        "@id": "@type",
-      },
-      value: {
-        "@id": "http://www.w3.org/2006/vcard/ns#value",
-        "@type": "@id",
-      },
-    },
-  },
-  value: {
-    "@id": "http://www.w3.org/2006/vcard/ns#value",
-    "@type": "@id",
+    "@container": "@set",
   },
   hasPhoto: {
     "@id": "http://www.w3.org/2006/vcard/ns#hasPhoto",
     "@type": "@id",
   },
-  img: {
-    "@id": "http://xmlns.com/foaf/0.1/img",
-    "@type": "http://www.w3.org/2001/XMLSchema#string",
-  },
   hasTelephone: {
     "@id": "http://www.w3.org/2006/vcard/ns#hasTelephone",
     "@type": "@id",
-    "@isCollection": true,
+    "@container": "@set",
   },
-  phone: {
-    "@id": "http://www.w3.org/2006/vcard/ns#phone",
-    "@type": "http://www.w3.org/2001/XMLSchema#string",
-  },
-  organizationName: {
-    "@id": "http://www.w3.org/2006/vcard/ns#organization-name",
-    "@type": "http://www.w3.org/2001/XMLSchema#string",
-  },
-  role: {
-    "@id": "http://www.w3.org/2006/vcard/ns#role",
-    "@type": "http://www.w3.org/2001/XMLSchema#string",
-  },
-  trustedApp: {
-    "@id": "http://www.w3.org/ns/auth/acl#trustedApp",
-    "@type": "@id",
-    "@isCollection": true,
-  },
-  mode: {
-    "@id": "http://www.w3.org/ns/auth/acl#mode",
-    "@isCollection": true,
-  },
-  Append: "http://www.w3.org/ns/auth/acl#Append",
-  Control: "http://www.w3.org/ns/auth/acl#Control",
-  Read: "http://www.w3.org/ns/auth/acl#Read",
-  Write: "http://www.w3.org/ns/auth/acl#Write",
-  origin: {
-    "@id": "http://www.w3.org/ns/auth/acl#origin",
+  img: "http://xmlns.com/foaf/0.1/img",
+  inbox: {
+    "@id": "http://www.w3.org/ns/ldp#inbox",
     "@type": "@id",
   },
   key: {
     "@id": "http://www.w3.org/ns/auth/cert#key",
     "@type": "@id",
-    "@isCollection": true,
+    "@container": "@set",
   },
-  modulus: {
-    "@id": "http://www.w3.org/ns/auth/cert#modulus",
-    "@type": "http://www.w3.org/2001/XMLSchema#string",
+  knows: {
+    "@id": "http://xmlns.com/foaf/0.1/knows",
+    "@container": "@set",
+    "@context": {
+      type: {
+        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "@type": "@vocab",
+        "@container": "@set",
+      },
+    },
   },
-  exponent: {
-    "@id": "http://www.w3.org/ns/auth/cert#exponent",
-    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+  locality: "http://www.w3.org/2006/vcard/ns#locality",
+  mode: {
+    "@id": "http://www.w3.org/ns/auth/acl#mode",
+    "@type": "@vocab",
+    "@container": "@set",
   },
-  inbox: {
-    "@id": "http://www.w3.org/ns/ldp#inbox",
+  modulus: "http://www.w3.org/ns/auth/cert#modulus",
+  name: "http://xmlns.com/foaf/0.1/name",
+  organizationName: "http://www.w3.org/2006/vcard/ns#organization-name",
+  origin: {
+    "@id": "http://www.w3.org/ns/auth/acl#origin",
     "@type": "@id",
   },
+  phone: "http://www.w3.org/2006/vcard/ns#phone",
+  postalCode: "http://www.w3.org/2006/vcard/ns#postal-code",
   preferencesFile: {
     "@id": "http://www.w3.org/ns/pim/space#preferencesFile",
-    "@type": "@id",
-  },
-  storage: {
-    "@id": "http://www.w3.org/ns/pim/space#storage",
-    "@type": "@id",
-    "@isCollection": true,
-  },
-  account: {
-    "@id": "http://www.w3.org/ns/solid/terms#account",
     "@type": "@id",
   },
   privateTypeIndex: {
     "@id": "http://www.w3.org/ns/solid/terms#privateTypeIndex",
     "@type": "@id",
-    "@isCollection": true,
+    "@container": "@set",
   },
   publicTypeIndex: {
     "@id": "http://www.w3.org/ns/solid/terms#publicTypeIndex",
     "@type": "@id",
-    "@isCollection": true,
+    "@container": "@set",
   },
-  knows: {
-    "@id": "http://xmlns.com/foaf/0.1/knows",
+  region: "http://www.w3.org/2006/vcard/ns#region",
+  role: "http://www.w3.org/2006/vcard/ns#role",
+  storage: {
+    "@id": "http://www.w3.org/ns/pim/space#storage",
     "@type": "@id",
-    "@isCollection": true,
+    "@container": "@set",
+  },
+  streetAddress: "http://www.w3.org/2006/vcard/ns#street-address",
+  trustedApp: {
+    "@id": "http://www.w3.org/ns/auth/acl#trustedApp",
+    "@type": "@id",
+    "@container": "@set",
+  },
+  type: {
+    "@id": "@type",
+  },
+  value: {
+    "@id": "http://www.w3.org/2006/vcard/ns#value",
+    "@type": "@id",
+  },
+  Append: "http://www.w3.org/ns/auth/acl#Append",
+  Control: "http://www.w3.org/ns/auth/acl#Control",
+  Dom: "http://www.w3.org/2006/vcard/ns#Dom",
+  Home: "http://www.w3.org/2006/vcard/ns#Home",
+  ISDN: "http://www.w3.org/2006/vcard/ns#ISDN",
+  Internet: "http://www.w3.org/2006/vcard/ns#Internet",
+  Intl: "http://www.w3.org/2006/vcard/ns#Intl",
+  Label: "http://www.w3.org/2006/vcard/ns#Label",
+  Parcel: "http://www.w3.org/2006/vcard/ns#Parcel",
+  Person: "http://xmlns.com/foaf/0.1/Person",
+  Postal: "http://www.w3.org/2006/vcard/ns#Postal",
+  Pref: "http://www.w3.org/2006/vcard/ns#Pref",
+  Read: "http://www.w3.org/ns/auth/acl#Read",
+  Work: "http://www.w3.org/2006/vcard/ns#Work",
+  Write: "http://www.w3.org/ns/auth/acl#Write",
+  X400: "http://www.w3.org/2006/vcard/ns#X400",
+  TrustedAppShape: {
+    "@id": "https://shaperepo.com/schemas/solidProfile#TrustedAppShape",
+    "@context": {
+      type: {
+        "@id": "@type",
+      },
+    },
+  },
+  SolidProfileShape: {
+    "@id": "http://xmlns.com/foaf/0.1/Person",
+    "@context": {
+      type: {
+        "@id": "@type",
+      },
+    },
+  },
+  PhoneNumberShape: {
+    "@id": "https://shaperepo.com/schemas/solidProfile#PhoneNumberShape",
+    "@context": {
+      type: {
+        "@id": "@type",
+      },
+    },
+  },
+  RSAPublicKeyShape: {
+    "@id": "https://shaperepo.com/schemas/solidProfile#RSAPublicKeyShape",
+    "@context": {
+      type: {
+        "@id": "@type",
+      },
+    },
+  },
+  EmailShape: {
+    "@id": "https://shaperepo.com/schemas/solidProfile#EmailShape",
+    "@context": {
+      type: {
+        "@id": "@type",
+      },
+    },
+  },
+  AddressShape: {
+    "@id": "https://shaperepo.com/schemas/solidProfile#AddressShape",
+    "@context": {
+      type: {
+        "@id": "@type",
+      },
+    },
   },
 };

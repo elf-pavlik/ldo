@@ -1,9 +1,8 @@
 import type { ShapeType } from "@ldo/ldo";
-import { <%- shapeName %>Schema } from "./<%- fileName %>.schema";
 import { <%- shapeName %>Context } from "./<%- fileName %>.context";
 import type {
 <% typings.forEach((typing) => { -%>
-  <%- typing.dts.name %>,
+  <%- typing.name %>,
 <% }); -%>} from "./<%- fileName %>.typings";
 
 /**
@@ -14,11 +13,9 @@ import type {
 <% typings.forEach((typing) => { -%>
 
 /**
- * <%- typing.dts.name %> ShapeType
+ * <%- typing.name %> ShapeType
  */
-export const <%- typing.dts.name %>ShapeType: ShapeType<<%- typing.dts.name %>> = {
-  schema: <%- shapeName %>Schema,
-  shape: "<%- typing.dts.shapeId %>",
+export const <%- getShapeTypeName(typing.name) %>: ShapeType<<%- typing.name %>> = {
   context: <%- shapeName %>Context,
 };
 <% }); -%>

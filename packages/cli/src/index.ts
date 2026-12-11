@@ -2,6 +2,7 @@
 
 import { program } from "commander";
 import { build } from "./build.js";
+import { context } from "./context.js";
 import { init } from "./init.js";
 import { create } from "./create.js";
 import { generateReadme } from "./generateReadme.js";
@@ -13,10 +14,29 @@ program
 
 program
   .command("build")
-  .description("Build contents of a shex folder into Shape Types")
+  .description(
+    "Build the SHACL shapes (or LinkML schemas) of a folder into Shape Types",
+  )
   .option("-i, --input <inputPath>", "Provide the input path", "./_shapes")
   .option("-o, --output <outputPath>", "Provide the output path", "./_ldo")
+  .option(
+    "-l, --linkml <linkmlPath>",
+    "Also write the LinkML schema of every shape to this folder",
+  )
   .action(build);
+
+program
+  .command("context")
+  .description("Generate a JSON-LD context from a LinkML schema")
+  .requiredOption(
+    "-s, --schema <schemaPath>",
+    "Provide the path to the LinkML schema",
+  )
+  .option(
+    "-o, --output <outputPath>",
+    "Provide the output path (defaults to <schema>.context.json)",
+  )
+  .action(context);
 
 program
   .command("init")

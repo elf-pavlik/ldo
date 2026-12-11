@@ -13,28 +13,18 @@ export interface Container {
   "@id"?: string;
   "@context"?: LdoJsonldContext;
   /**
-   * A container on a Solid server
-   */
-  type?: LdSet<
-    | {
-        "@id": "Container";
-      }
-    | {
-        "@id": "Resource";
-      }
-  >;
-  /**
    * Date modified
    */
   modified?: string;
+  mtime?: number;
+  /**
+   * A container on a Solid server
+   */
+  type: LdSet<{ "@id": "Container" } | { "@id": "Resource" }>;
   /**
    * Defines a Solid Resource
    */
-  contains?: LdSet<Resource>;
-  /**
-   * ?
-   */
-  mtime?: number;
+  contains?: LdSet<{ "@id": string }>;
   /**
    * size of this container
    */
@@ -50,21 +40,11 @@ export interface Resource {
   /**
    * Any resource on a Solid server
    */
-  type?: LdSet<
-    | {
-        "@id": "Resource";
-      }
-    | {
-        "@id": "Resource2";
-      }
-  >;
+  type: LdSet<{ "@id": "Resource" }>;
   /**
    * Date modified
    */
   modified?: string;
-  /**
-   * ?
-   */
   mtime?: number;
   /**
    * size of this container
@@ -78,7 +58,5 @@ export interface Resource {
 export interface ProfileWithStorage {
   "@id"?: string;
   "@context"?: LdoJsonldContext;
-  storage?: LdSet<{
-    "@id": string;
-  }>;
+  storage?: LdSet<{ "@id": string }>;
 }

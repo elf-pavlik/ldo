@@ -15,9 +15,7 @@ export interface FoafProfile {
   /**
    * Defines the node as a Person (from foaf)
    */
-  type: LdSet<{
-    "@id": "Person";
-  }>;
+  type: { "@id": "Person" };
   /**
    * Define a person's name.
    */

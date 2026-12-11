@@ -1,8 +1,6 @@
 import fs from "node:fs/promises";
 import path from "path";
-import type { Schema } from "shexj";
-import parser from "@shexjs/parser";
-import schemaConverterShex from "@ldo/schema-converter-shex";
+import { linkmlToTyping } from "@ldo/schema-converter-linkml";
 import toCamelCase from "camelcase";
 import { renderFile } from "ejs";
 import prettier from "prettier";
@@ -10,6 +8,7 @@ import loading from "loading-cli";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { forAllShapes } from "./util/forAllShapes.js";
+import { getShapeTypeName } from "./util/getShapeTypeName.js";
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
@@ -18,6 +17,11 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 interface BuildOptions {
   input: string;
   output: string;
+  /**
+   * When provided, the intermediate LinkML schema of every shape is written to
+   * this folder
+   */
+  linkml?: string;
 }
 
 async function exists(filename: string) {
@@ -40,13 +44,20 @@ export async function build(options: BuildOptions) {
     await fs.rm(options.output, { recursive: true });
   }
   await fs.mkdir(options.output);
+  if (options.linkml) {
+    if (await exists(options.linkml)) {
+      await fs.rm(options.linkml, { recursive: true });
+    }
+    await fs.mkdir(options.linkml);
+  }
 
   load.text = "Generating LDO Documents";
-  await forAllShapes(options.input, async (fileName, shexC) => {
-    // Convert to ShexJ
-    let schema: Schema;
+  await forAllShapes(options.input, async (fileName, linkml, imports) => {
+    // Convert the LinkML schema into LDO typings and a JSON-LD context
+    let typings: ReturnType<typeof linkmlToTyping>[0];
+    let context: ReturnType<typeof linkmlToTyping>[1];
     try {
-      schema = parser.construct("https://ldo.js.org/").parse(shexC);
+      [typings, context] = linkmlToTyping(linkml, imports);
     } catch (err) {
       const errMessage =
         err instanceof Error
@@ -57,31 +68,42 @@ export async function build(options: BuildOptions) {
       console.error(`Error processing ${fileName}: ${errMessage}`);
       return;
     }
-    // Convert the content to types
-    const [typings, context] = await schemaConverterShex(schema);
 
     const shapeName = toCamelCase(fileName);
 
+    if (options.linkml) {
+      await fs.writeFile(
+        path.join(options.linkml, `${fileName}.linkml.yaml`),
+        linkml,
+      );
+    }
+
     await Promise.all(
-      ["context", "schema", "shapeTypes", "typings"].map(
-        async (templateName) => {
-          const finalContent = await renderFile(
-            path.join(__dirname, "./templates", `${templateName}.ejs`),
-            {
-              typings: typings.typings,
-              fileName,
-              shapeName,
-              schema: JSON.stringify(schema, null, 2),
-              context: JSON.stringify(context, null, 2),
-            },
-          );
-          // Save conversion to document
-          await fs.writeFile(
-            path.join(options.output, `${fileName}.${templateName}.ts`),
-            await prettier.format(finalContent, { parser: "typescript" }),
-          );
-        },
-      ),
+      ["context", "shapeTypes", "typings"].map(async (templateName) => {
+        const finalContent = await renderFile(
+          path.join(__dirname, "./templates", `${templateName}.ejs`),
+          {
+            typings: typings.typings,
+            fileName,
+            shapeName,
+            getShapeTypeName,
+            context: JSON.stringify(context, null, 2),
+          },
+        );
+        // Save conversion to document
+        const outputPath = path.join(
+          options.output,
+          `${fileName}.${templateName}.ts`,
+        );
+        const prettierConfig = await prettier.resolveConfig(outputPath);
+        await fs.writeFile(
+          outputPath,
+          await prettier.format(finalContent, {
+            ...prettierConfig,
+            parser: "typescript",
+          }),
+        );
+      }),
     );
   });
 

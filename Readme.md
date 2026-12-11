@@ -15,13 +15,11 @@ The LDO monorepo contains the following
 - [@ldo/jsonld-dataset-proxy](./packages/jsonld-dataset-proxy/)
 - [@ldo/ldo](./packages/ldo/)
 - [@ldo/rdf-utils](./packages/rdf-utils/)
-- [@ldo/schema-converter-shex](./packages/schema-converter-shex/)
+- [@ldo/schema-converter-linkml](./packages/schema-converter-linkml/)
 - [@ldo/solid](./packages/solid/)
 - [@ldo/solid-react](./packages/solid-react/)
 - [@ldo/solid-type-index](./packages/solid-type-index/)
 - [@ldo/subscribable-dataset](./packages/subscribable-dataset/)
-- [@ldo/traverser-shexj](./packages/traverser-shexj/)
-- [@ldo/type-traverser](./packages/type-traverser/)
 
 ## AI Coding Contribution Policy
 

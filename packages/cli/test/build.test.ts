@@ -1,19 +1,24 @@
 import { fs, vol } from "memfs";
-import { exec, type ExecException } from "node:child_process";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { build } from "../src/build.js";
 
-const _runCli = (args: string) => {
-  return new Promise<{
-    error: ExecException | null;
-    stdout: string;
-    stderr: string;
-  }>((resolve) => {
-    exec(`npx tsx ./src/index.ts ${args}`, (error, stdout, stderr) => {
-      resolve({ error, stdout, stderr });
-    });
-  });
-};
+const shaclShape = `
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX ex: <http://example.com#>
+
+ex:PersonShape a sh:NodeShape ;
+  sh:targetClass foaf:Person ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:hasValue foaf:Person ;
+    sh:minCount 1 ;
+  ], [
+    sh:path foaf:knows ;
+    sh:node ex:PersonShape ;
+  ] .
+`;
 
 describe("cli build", () => {
   // set up in-memory filesystem
@@ -28,19 +33,9 @@ describe("cli build", () => {
     vol.reset();
   });
 
-  it("generate shape types", async () => {
+  it("generates typings and a context from SHACL shapes", async () => {
     await fs.promises.mkdir("shapes/", { recursive: true });
-    await fs.promises.writeFile(
-      "shapes/person.shex",
-      `
-PREFIX foaf: <http://xmlns.com/foaf/0.1/>
-PREFIX ex: <http://example.com#>
-
-ex:Person EXTRA a {
-  a [foaf:Person] ;
-  foaf:knows @ex:Person ;
-}`,
-    );
+    await fs.promises.writeFile("shapes/person.ttl", shaclShape);
     await expect(
       async () => await fs.promises.readdir("output/"),
     ).rejects.toThrowError();
@@ -48,48 +43,97 @@ ex:Person EXTRA a {
     await build({ input: "shapes/", output: "output/" });
 
     const outputAfter = await fs.promises.readdir("output/");
-    expect(outputAfter).toHaveLength(4);
+    expect(outputAfter).toHaveLength(3);
+    expect(outputAfter.sort()).toEqual([
+      "person.context.ts",
+      "person.shapeTypes.ts",
+      "person.typings.ts",
+    ]);
 
-    const result = await fs.promises.readFile(
+    const typings = await fs.promises.readFile(
+      "output/person.typings.ts",
+      "utf8",
+    );
+    expect(typings).toContain("export interface PersonShape {");
+    expect(typings).toContain(`type: { "@id": "Person" };`);
+    expect(typings).toContain("knows?: LdSet<PersonShape>;");
+
+    const context = await fs.promises.readFile(
       "output/person.context.ts",
       "utf8",
     );
+    expect(context).toContain(`"http://xmlns.com/foaf/0.1/knows"`);
+    expect(context).toContain(`"@id": "@type"`);
 
-    expect(result).toBeTypeOf("string");
+    const shapeTypes = await fs.promises.readFile(
+      "output/person.shapeTypes.ts",
+      "utf8",
+    );
+    expect(shapeTypes).toContain(
+      "export const PersonShapeType: ShapeType<PersonShape> = {",
+    );
   });
 
-  it("handle hyphen in shex filename without failing", async () => {
+  it("handles hyphens in SHACL filenames without failing", async () => {
     await fs.promises.mkdir("shapes/", { recursive: true });
-    await fs.promises.writeFile(
-      "shapes/person-profile.shex",
-      `
-PREFIX foaf: <http://xmlns.com/foaf/0.1/>
-PREFIX ex: <http://example.com#>
-
-ex:Person EXTRA a {
-  a [foaf:Person] ;
-  foaf:knows @ex:Person ;
-}`,
-    );
-    await expect(
-      async () => await fs.promises.readdir("output/"),
-    ).rejects.toThrowError();
+    await fs.promises.writeFile("shapes/person-profile.ttl", shaclShape);
 
     await build({ input: "shapes/", output: "output/" });
 
     const outputAfter = await fs.promises.readdir("output/");
-    expect(outputAfter).toHaveLength(4);
+    expect(outputAfter).toHaveLength(3);
+    const context = await fs.promises.readFile(
+      "output/person-profile.context.ts",
+      "utf8",
+    );
+    expect(context).toContain("personProfileContext");
+  });
 
-    // if we got here, the build has not failed, good!
+  it("accepts LinkML schemas directly", async () => {
+    await fs.promises.mkdir("shapes/", { recursive: true });
+    await fs.promises.writeFile(
+      "shapes/person.yaml",
+      `
+id: https://example.org/person
+name: person
+prefixes:
+  linkml: https://w3id.org/linkml/
+  foaf: http://xmlns.com/foaf/0.1/
+  ex: https://example.com/
+default_prefix: ex
+default_range: string
+imports:
+  - linkml:types
+classes:
+  Person:
+    class_uri: foaf:Person
+    attributes:
+      name:
+        slot_uri: foaf:name
+`,
+    );
 
-    for (const output of ["context", "schema", "typings", "shapeTypes"]) {
-      const result = await fs.promises.readFile(
-        `output/person-profile.${output}.ts`,
-        "utf8",
-      );
+    await build({ input: "shapes/", output: "output/" });
 
-      // visually inspect results
-      console.log(result);
-    }
+    const typings = await fs.promises.readFile(
+      "output/person.typings.ts",
+      "utf8",
+    );
+    expect(typings).toContain("export interface Person {");
+    expect(typings).toContain(`name?: string;`);
+  });
+
+  it("writes the intermediate LinkML schema when asked to", async () => {
+    await fs.promises.mkdir("shapes/", { recursive: true });
+    await fs.promises.writeFile("shapes/person.ttl", shaclShape);
+
+    await build({ input: "shapes/", output: "output/", linkml: "linkml/" });
+
+    const linkml = await fs.promises.readFile(
+      "linkml/person.linkml.yaml",
+      "utf8",
+    );
+    expect(linkml).toContain("class_uri: foaf:Person");
+    expect(linkml).toContain("slot_uri: foaf:knows");
   });
 });

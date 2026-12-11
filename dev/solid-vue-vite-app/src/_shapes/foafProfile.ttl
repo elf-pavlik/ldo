@@ -1,0 +1,35 @@
+# This shape is provided by default as an example.
+# Shapes are written in SHACL (https://www.w3.org/TR/shacl/).
+# You can create your own shape to fit your needs. Check out
+# https://shaperepo.com for examples of more shapes.
+
+PREFIX ex: <https://example.com/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+ex:FoafProfile a sh:NodeShape ;
+  sh:targetClass foaf:Person ;
+  rdfs:comment "A profile of a person" ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:hasValue foaf:Person ;
+    sh:minCount 1 ;
+    sh:description "Defines the node as a Person (from foaf)" ;
+  ], [
+    sh:path foaf:name ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:description "Define a person's name." ;
+  ], [
+    sh:path foaf:img ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:description "Photo link but in string form" ;
+  ], [
+    sh:path foaf:knows ;
+    sh:node ex:FoafProfile ;
+    sh:description "A list of WebIds for all the people this user knows." ;
+  ] .

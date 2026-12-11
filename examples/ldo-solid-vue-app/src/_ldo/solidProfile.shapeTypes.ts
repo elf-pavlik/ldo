@@ -1,13 +1,12 @@
 import type { ShapeType } from "@ldo/ldo";
-import { solidProfileSchema } from "./solidProfile.schema";
 import { solidProfileContext } from "./solidProfile.context";
 import type {
-  SolidProfile,
-  Address,
-  Email,
-  PhoneNumber,
-  TrustedApp,
-  RSAPublicKey,
+  TrustedAppShape,
+  SolidProfileShape,
+  PhoneNumberShape,
+  RSAPublicKeyShape,
+  EmailShape,
+  AddressShape,
 } from "./solidProfile.typings";
 
 /**
@@ -17,55 +16,43 @@ import type {
  */
 
 /**
- * SolidProfile ShapeType
+ * TrustedAppShape ShapeType
  */
-export const SolidProfileShapeType: ShapeType<SolidProfile> = {
-  schema: solidProfileSchema,
-  shape: "https://shaperepo.com/schemas/solidProfile#SolidProfileShape",
+export const TrustedAppShapeType: ShapeType<TrustedAppShape> = {
   context: solidProfileContext,
 };
 
 /**
- * Address ShapeType
+ * SolidProfileShape ShapeType
  */
-export const AddressShapeType: ShapeType<Address> = {
-  schema: solidProfileSchema,
-  shape: "https://shaperepo.com/schemas/solidProfile#AddressShape",
+export const SolidProfileShapeType: ShapeType<SolidProfileShape> = {
   context: solidProfileContext,
 };
 
 /**
- * Email ShapeType
+ * PhoneNumberShape ShapeType
  */
-export const EmailShapeType: ShapeType<Email> = {
-  schema: solidProfileSchema,
-  shape: "https://shaperepo.com/schemas/solidProfile#EmailShape",
+export const PhoneNumberShapeType: ShapeType<PhoneNumberShape> = {
   context: solidProfileContext,
 };
 
 /**
- * PhoneNumber ShapeType
+ * RSAPublicKeyShape ShapeType
  */
-export const PhoneNumberShapeType: ShapeType<PhoneNumber> = {
-  schema: solidProfileSchema,
-  shape: "https://shaperepo.com/schemas/solidProfile#PhoneNumberShape",
+export const RSAPublicKeyShapeType: ShapeType<RSAPublicKeyShape> = {
   context: solidProfileContext,
 };
 
 /**
- * TrustedApp ShapeType
+ * EmailShape ShapeType
  */
-export const TrustedAppShapeType: ShapeType<TrustedApp> = {
-  schema: solidProfileSchema,
-  shape: "https://shaperepo.com/schemas/solidProfile#TrustedAppShape",
+export const EmailShapeType: ShapeType<EmailShape> = {
   context: solidProfileContext,
 };
 
 /**
- * RSAPublicKey ShapeType
+ * AddressShape ShapeType
  */
-export const RSAPublicKeyShapeType: ShapeType<RSAPublicKey> = {
-  schema: solidProfileSchema,
-  shape: "https://shaperepo.com/schemas/solidProfile#RSAPublicKeyShape",
+export const AddressShapeType: ShapeType<AddressShape> = {
   context: solidProfileContext,
 };

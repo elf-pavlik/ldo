@@ -1,5 +1,4 @@
 import type { ShapeType } from "@ldo/ldo";
-import { solidSchema } from "./solid.schema";
 import { solidContext } from "./solid.context";
 import type { Container, Resource, ProfileWithStorage } from "./solid.typings";
 
@@ -13,8 +12,6 @@ import type { Container, Resource, ProfileWithStorage } from "./solid.typings";
  * Container ShapeType
  */
 export const ContainerShapeType: ShapeType<Container> = {
-  schema: solidSchema,
-  shape: "http://www.w3.org/ns/lddps#Container",
   context: solidContext,
 };
 
@@ -22,8 +19,6 @@ export const ContainerShapeType: ShapeType<Container> = {
  * Resource ShapeType
  */
 export const ResourceShapeType: ShapeType<Resource> = {
-  schema: solidSchema,
-  shape: "http://www.w3.org/ns/lddps#Resource",
   context: solidContext,
 };
 
@@ -31,7 +26,5 @@ export const ResourceShapeType: ShapeType<Resource> = {
  * ProfileWithStorage ShapeType
  */
 export const ProfileWithStorageShapeType: ShapeType<ProfileWithStorage> = {
-  schema: solidSchema,
-  shape: "http://www.w3.org/ns/lddps#ProfileWithStorage",
   context: solidContext,
 };

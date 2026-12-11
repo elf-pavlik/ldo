@@ -1,0 +1,38 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX solid: <http://www.w3.org/ns/solid/terms#>
+PREFIX srs: <https://shaperepo.com/schemas/solidProfile#>
+
+srs:TypeIndexDocument a sh:NodeShape ;
+  sh:targetClass solid:TypeIndexDocument ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:in ( solid:TypeIndex solid:ListedDocument ) ;
+    sh:minCount 1 ;
+    sh:description "Defines the node as a TypeIndex | Defines the node as a Listed Document" ;
+  ] .
+
+srs:TypeRegistration a sh:NodeShape ;
+  sh:targetClass solid:TypeRegistration ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:hasValue solid:TypeRegistration ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:description "Defines this node as a Type Registration" ;
+  ], [
+    sh:path solid:forClass ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:description "The class of object at this type." ;
+  ], [
+    sh:path solid:instance ;
+    sh:nodeKind sh:IRI ;
+    sh:description "A specific resource that contains the class." ;
+  ], [
+    sh:path solid:instanceContainer ;
+    sh:nodeKind sh:IRI ;
+    sh:description "Containers that contain resources with the class." ;
+  ] .

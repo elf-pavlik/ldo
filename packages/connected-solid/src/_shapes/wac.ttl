@@ -1,0 +1,41 @@
+PREFIX acl: <http://www.w3.org/ns/auth/acl#>
+PREFIX acls: <http://www.w3.org/ns/auth/acls#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+acls:Authorization a sh:NodeShape ;
+  sh:targetClass acl:Authorization ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:hasValue acl:Authorization ;
+    sh:minCount 1 ;
+    sh:description "Denotes this as an acl:Authorization" ;
+  ], [
+    sh:path acl:accessTo ;
+    sh:nodeKind sh:IRI ;
+    sh:maxCount 1 ;
+    sh:description "The subject of this authorization" ;
+  ], [
+    sh:path acl:default ;
+    sh:nodeKind sh:IRI ;
+    sh:maxCount 1 ;
+    sh:description "The container subject of this authorization" ;
+  ], [
+    sh:path acl:agent ;
+    sh:nodeKind sh:IRI ;
+    sh:description "An agent is a person, social entity or software identified by a URI, e.g., a WebID denotes an agent" ;
+  ], [
+    sh:path acl:agentGroup ;
+    sh:nodeKind sh:IRI ;
+    sh:description "Denotes a group of agents being given the access permission" ;
+  ], [
+    sh:path acl:agentClass ;
+    sh:in ( acl:AuthenticatedAgent foaf:Agent ) ;
+    sh:description "An agent class is a class of persons or entities identified by a URI." ;
+  ], [
+    sh:path acl:mode ;
+    sh:in ( acl:Read acl:Write acl:Append acl:Control ) ;
+    sh:description "Denotes a class of operations that the agents can perform on a resource." ;
+  ] .

@@ -1,5 +1,6 @@
 import { getPackageJson } from "./util/modifyPackageJson.js";
 import { forAllShapes } from "./util/forAllShapes.js";
+import { getShapeTypeName } from "./util/getShapeTypeName.js";
 import fs from "node:fs/promises";
 import path from "path";
 import { Project } from "ts-morph";
@@ -26,7 +27,7 @@ interface ReadmeEjsOptions {
       typeName: string;
       shapeTypeName: string;
     }[];
-    shex: string;
+    linkml: string;
     typescript: string;
   }[];
 }
@@ -37,14 +38,14 @@ export async function generateReadme(options: GenerateReadmeOptions) {
   const projectDescription = packageJson.description!;
   const shapes: ReadmeEjsOptions["shapes"] = [];
 
-  await forAllShapes(options.shapes, async (fileName, shexC) => {
+  await forAllShapes(options.shapes, async (fileName, linkmlSource) => {
     const typeFilePath = path.join(options.ldo, `${fileName}.typings.ts`);
 
     const typesRaw = await fs.readFile(typeFilePath, "utf8");
 
     const shape: ReadmeEjsOptions["shapes"][0] = {
       name: fileName,
-      shex: shexC,
+      linkml: linkmlSource,
       typescript: typesRaw,
       types: [],
     };
@@ -52,7 +53,7 @@ export async function generateReadme(options: GenerateReadmeOptions) {
     listInterfaces(typeFilePath).forEach((interfaceName) => {
       shape.types.push({
         typeName: interfaceName,
-        shapeTypeName: `${interfaceName}ShapeType`,
+        shapeTypeName: getShapeTypeName(interfaceName),
       });
     });
 

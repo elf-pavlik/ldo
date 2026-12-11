@@ -26,13 +26,13 @@ npm install @ldo/ldo
 npm install @ldo/cli --save-dev
 ```
 
-Create a folder to store your ShEx shapes:
+Create a folder to store your SHACL shapes:
 
 ```bash
 mkdir shapes
 ```
 
-Create a script to build ShEx shapes and convert them into Linked Data Objects. You can put this script in `package.json`
+Create a script to build shapes and convert them into Linked Data Objects. You can put this script in `package.json`
 
 ```json
 {
@@ -50,18 +50,29 @@ Create a script to build ShEx shapes and convert them into Linked Data Objects. 
 
 ## Generating a ShapeType
 
-@ldo/cli generates shape types using the `*.shex` files in the "input" folder. If you followed the instructions above, run the following command:
+@ldo/cli generates shape types using the SHACL shapes in the "input" folder. Shapes can be written in any RDF serialization (`.ttl`, `.jsonld`, `.nt`, ...), and LinkML schemas (`.yaml`) are accepted as well. If you followed the instructions above, run the following command:
 
 ```bash
 npm run build:ldo
 ```
 
-This will generate five files:
+This will generate three files:
 
 - `./_ldo/foafProfile.shapeTypes.ts` <-- This is the important file
 - `./_ldo/foafProfile.typings.ts`
-- `./_ldo/foafProfile.schema.ts`
 - `./_ldo/foafProfile.context.ts`
+
+Add `--linkml ./_linkml` to the `build` command to also write the LinkML schema that the shapes were converted into. That intermediate schema can be edited by hand and passed to `build` in place of the SHACL shapes.
+
+## Generating a JSON-LD Context
+
+SHACL shapes and LinkML schemas can be turned into a standalone JSON-LD context:
+
+```bash
+ldo context --schema ./shapes/person.linkml.yaml --output ./person.context.json
+```
+
+The context is the same one that `build` generates, with the IRIs expanded and the `type` term mapped to `@type` so that it can be used directly with LDO (or any JSON-LD processor).
 
 ## Creating a new project to distribure shapes
 
@@ -77,6 +88,7 @@ This script will generate a project with a place to put your shapes. Running `np
 
 - [`init` command](https://ldo.js.org/latest/api/cli/init/)
 - [`build` command](https://ldo.js.org/latest/api/cli/build/)
+- [`context` command](https://ldo.js.org/latest/api/cli/context/)
 - [`create` command](https://ldo.js.org/latest/api/cli/create/)
 
 ## Sponsorship

@@ -5,10 +5,10 @@ import type { LdoJsonldContext, LdSet } from "@ldo/ldo";
  * Typescript Typings for <%- fileName %>
  * =============================================================================
  */
-
 <% typings.forEach((typing) => { -%>
+
 /**
- * <%- typing.dts.name %> Type
+ * <%- typing.name %> Type
  */
-export <%- typing.typingString -%>
+export <%- typing.typingString %>
 <% }); -%>

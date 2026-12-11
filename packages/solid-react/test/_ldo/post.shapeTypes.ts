@@ -1,5 +1,4 @@
 import { ShapeType } from "@ldo/ldo";
-import { postSchema } from "./post.schema";
 import { postContext } from "./post.context";
 import { PostSh } from "./post.typings";
 
@@ -13,7 +12,5 @@ import { PostSh } from "./post.typings";
  * PostSh ShapeType
  */
 export const PostShShapeType: ShapeType<PostSh> = {
-  schema: postSchema,
-  shape: "https://example.com/PostSh",
   context: postContext,
 };
