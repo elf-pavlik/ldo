@@ -2,7 +2,7 @@
 
 Converts [LinkML](https://linkml.io) schemas into [LDO](https://ldo.js.org) TypeScript typings and JSON-LD contexts.
 
-LinkML is the intermediate format between SHACL and LDO: `@ldo/cli` converts SHACL shapes into LinkML, and this package turns a LinkML schema into the files LDO needs. Schemas are loaded, validated and resolved (including `imports`) with the [ohi LinkML SDK](https://ohi.dev/docs/reference/sdks/), `@neverblink/linkml`.
+LinkML is the intermediate format between SHACL and LDO: `@ldo/cli` imports SHACL shapes into LinkML with the [ohi LinkML SDK](https://ohi.dev/docs/reference/sdks/)'s SHACL importer (`LinkML.loadFromShacl`), and this package turns a LinkML schema into the files LDO needs. Schemas are loaded, validated and resolved (including `imports`) with the same SDK, `@neverblink/linkml`.
 
 ## Setup
 

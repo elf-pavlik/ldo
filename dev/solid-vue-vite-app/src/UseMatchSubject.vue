@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { FoafProfileShapeType } from "./_ldo/foafProfile.shapeTypes";
+import { PersonShapeType } from "./_ldo/foafProfile.shapeTypes";
 import { useResource, useMatchSubject } from "./ldo";
 
 const isValidUrl = (str: string) => {
@@ -25,7 +25,7 @@ const validResource = computed(() =>
 );
 
 const subjectsSet = useMatchSubject(
-  FoafProfileShapeType,
+  PersonShapeType,
   predicate,
   object,
   graph,

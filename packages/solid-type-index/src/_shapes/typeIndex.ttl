@@ -17,7 +17,7 @@ srs:TypeRegistration a sh:NodeShape ;
   sh:targetClass solid:TypeRegistration ;
   sh:property [
     sh:path rdf:type ;
-    sh:hasValue solid:TypeRegistration ;
+    sh:in ( solid:TypeRegistration ) ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:description "Defines this node as a Type Registration" ;

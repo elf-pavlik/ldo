@@ -1,12 +1,12 @@
 import type { ShapeType } from "@ldo/ldo";
 import { solidProfileContext } from "./solidProfile.context";
 import type {
-  TrustedAppShape,
-  SolidProfileShape,
   PhoneNumberShape,
+  AddressShape,
+  TrustedAppShape,
+  Person,
   RSAPublicKeyShape,
   EmailShape,
-  AddressShape,
 } from "./solidProfile.typings";
 
 /**
@@ -16,6 +16,20 @@ import type {
  */
 
 /**
+ * PhoneNumberShape ShapeType
+ */
+export const PhoneNumberShapeType: ShapeType<PhoneNumberShape> = {
+  context: solidProfileContext,
+};
+
+/**
+ * AddressShape ShapeType
+ */
+export const AddressShapeType: ShapeType<AddressShape> = {
+  context: solidProfileContext,
+};
+
+/**
  * TrustedAppShape ShapeType
  */
 export const TrustedAppShapeType: ShapeType<TrustedAppShape> = {
@@ -23,16 +37,9 @@ export const TrustedAppShapeType: ShapeType<TrustedAppShape> = {
 };
 
 /**
- * SolidProfileShape ShapeType
+ * Person ShapeType
  */
-export const SolidProfileShapeType: ShapeType<SolidProfileShape> = {
-  context: solidProfileContext,
-};
-
-/**
- * PhoneNumberShape ShapeType
- */
-export const PhoneNumberShapeType: ShapeType<PhoneNumberShape> = {
+export const PersonShapeType: ShapeType<Person> = {
   context: solidProfileContext,
 };
 
@@ -47,12 +54,5 @@ export const RSAPublicKeyShapeType: ShapeType<RSAPublicKeyShape> = {
  * EmailShape ShapeType
  */
 export const EmailShapeType: ShapeType<EmailShape> = {
-  context: solidProfileContext,
-};
-
-/**
- * AddressShape ShapeType
- */
-export const AddressShapeType: ShapeType<AddressShape> = {
   context: solidProfileContext,
 };

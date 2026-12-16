@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { useChangeSubject, useResource } from "./ldo";
-import { FoafProfileShapeType } from "./_ldo/foafProfile.shapeTypes";
+import { PersonShapeType } from "./_ldo/foafProfile.shapeTypes";
 import { ref } from "vue";
 
 const subjectRef = ref("");
 const resourceRef = ref("");
 const resource = useResource(resourceRef);
 const { ldo, setData, commitData, transactionDataset } = useChangeSubject(
-  FoafProfileShapeType,
+  PersonShapeType,
   subjectRef,
 );
 

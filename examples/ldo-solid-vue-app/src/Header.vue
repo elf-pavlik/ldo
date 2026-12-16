@@ -1,13 +1,13 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <script setup lang="ts">
 import { useResource, useSolidAuth, useSubject } from "@ldo/solid-vue";
-import { SolidProfileShapeType } from "./_ldo/solidProfile.shapeTypes.ts";
+import { PersonShapeType } from "./_ldo/solidProfile.shapeTypes.ts";
 import { computed } from "vue";
 
 const { login, logout, session, ranInitialAuthCheck } = useSolidAuth();
 
 const webIdResource = useResource(() => session.value.webId);
-const profile = useSubject(SolidProfileShapeType, () => session.value.webId);
+const profile = useSubject(PersonShapeType, () => session.value.webId);
 
 const signedInName = computed(() =>
   webIdResource.value?.isLoading() ? "LOADING" : profile.value?.fn || session.value.webId,

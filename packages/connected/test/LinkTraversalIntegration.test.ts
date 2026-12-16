@@ -17,7 +17,7 @@ import {
   THIRD_PROFILE_SUBJECT,
   THIRD_PROFILE_URI,
 } from "./LinkTraversalData";
-import { SolidProfileShapeShapeType } from "./_ldo/solidProfile.shapeTypes";
+import { PersonShapeType } from "./_ldo/solidProfile.shapeTypes";
 import { wait } from "./util/wait";
 import { describe, it, expect, beforeEach } from "vitest";
 
@@ -39,7 +39,7 @@ describe("Link Traversal", () => {
     const mainProfileResource = solidLdoDataset.getResource(MAIN_PROFILE_URI);
 
     const data = await solidLdoDataset
-      .usingType(SolidProfileShapeShapeType)
+      .usingType(PersonShapeType)
       .startLinkQuery(mainProfileResource, MAIN_PROFILE_SUBJECT, {
         name: true,
         knows: {
@@ -61,7 +61,7 @@ describe("Link Traversal", () => {
   it("handles subscriptions if data changes locally", async () => {
     const mainProfileResource = solidLdoDataset.getResource(MAIN_PROFILE_URI);
     const linkQuery = solidLdoDataset
-      .usingType(SolidProfileShapeShapeType)
+      .usingType(PersonShapeType)
       .startLinkQuery(mainProfileResource, MAIN_PROFILE_SUBJECT, {
         name: true,
         knows: {
@@ -72,7 +72,7 @@ describe("Link Traversal", () => {
 
     // Should have regular information
     let mainProfile = solidLdoDataset
-      .usingType(SolidProfileShapeShapeType)
+      .usingType(PersonShapeType)
       .fromSubject(MAIN_PROFILE_SUBJECT);
     let resourceUris = solidLdoDataset
       .getResources()
@@ -96,7 +96,7 @@ describe("Link Traversal", () => {
 
     // After the data is committed, the third profile should be present
     mainProfile = solidLdoDataset
-      .usingType(SolidProfileShapeShapeType)
+      .usingType(PersonShapeType)
       .fromSubject(MAIN_PROFILE_SUBJECT);
     resourceUris = solidLdoDataset
       .getResources()
@@ -117,7 +117,7 @@ describe("Link Traversal", () => {
   it("handles subscriptions if data changes on the Pod", async () => {
     const mainProfileResource = solidLdoDataset.getResource(MAIN_PROFILE_URI);
     const linkQuery = solidLdoDataset
-      .usingType(SolidProfileShapeShapeType)
+      .usingType(PersonShapeType)
       .startLinkQuery(mainProfileResource, MAIN_PROFILE_SUBJECT, {
         name: true,
         knows: {
@@ -129,7 +129,7 @@ describe("Link Traversal", () => {
 
     // Should have regular information
     let mainProfile = solidLdoDataset
-      .usingType(SolidProfileShapeShapeType)
+      .usingType(PersonShapeType)
       .fromSubject(MAIN_PROFILE_SUBJECT);
     let resourceUris = solidLdoDataset
       .getResources()
@@ -160,7 +160,7 @@ describe("Link Traversal", () => {
 
     // After the data is committed, the third profile should be present
     mainProfile = solidLdoDataset
-      .usingType(SolidProfileShapeShapeType)
+      .usingType(PersonShapeType)
       .fromSubject(MAIN_PROFILE_SUBJECT);
     resourceUris = solidLdoDataset
       .getResources()

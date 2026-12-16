@@ -61,6 +61,9 @@ export function rangeToTsType(
   range: string,
   schema: ResolvedLinkMlSchema,
 ): RangeType {
+  if (range === "Any") {
+    return { kind: "primitive", tsType: "string" };
+  }
   if (schema.classes?.[range]) {
     return { kind: "class", name: range };
   }

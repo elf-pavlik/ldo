@@ -13,12 +13,12 @@ import { getClassSlots } from "./util.js";
 export function generateTypings(
   schema: ResolvedLinkMlSchema,
 ): LinkMlTypingReturn {
-  const typings: LinkMlTyping[] = Object.entries(schema.classes ?? {}).map(
-    ([className, classDef]) => ({
+  const typings: LinkMlTyping[] = Object.entries(schema.classes ?? {})
+    .filter(([, classDef]) => classDef.class_uri !== "linkml:Any")
+    .map(([className, classDef]) => ({
       name: className,
       typingString: generateInterface(schema, className, classDef),
-    }),
-  );
+    }));
   const typingsString = [
     `import type { LdSet, LdoJsonldContext } from "@ldo/ldo";`,
     "",

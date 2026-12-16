@@ -13,16 +13,20 @@ export const solidContext: LdoJsonldContext = {
   linkml: "https://w3id.org/linkml/",
   pim: "http://www.w3.org/ns/pim/space#",
   rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-  rdfs: "http://www.w3.org/2000/01/rdf-schema#",
   schema: "http://schema.org/",
-  sh: "http://www.w3.org/ns/shacl#",
   stat: "http://www.w3.org/ns/posix/stat#",
   tur: "http://www.w3.org/ns/iana/media-types/text/turtle#",
   xsd: "http://www.w3.org/2001/XMLSchema#",
   contains: {
     "@id": "http://www.w3.org/ns/ldp#contains",
-    "@type": "@id",
     "@container": "@set",
+    "@context": {
+      type: {
+        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "@type": "@vocab",
+        "@container": "@set",
+      },
+    },
   },
   modified: "http://purl.org/dc/terms/modified",
   mtime: {
@@ -54,6 +58,7 @@ export const solidContext: LdoJsonldContext = {
       },
     },
   },
+  Resource_2: "http://www.w3.org/ns/iana/media-types/text/turtle#Resource",
   ProfileWithStorage: {
     "@id": "http://www.w3.org/ns/lddps#ProfileWithStorage",
     "@context": {

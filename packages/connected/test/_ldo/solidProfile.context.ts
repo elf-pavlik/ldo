@@ -13,10 +13,8 @@ export const solidProfileContext: LdoJsonldContext = {
   ldp: "http://www.w3.org/ns/ldp#",
   linkml: "https://w3id.org/linkml/",
   rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-  rdfs: "http://www.w3.org/2000/01/rdf-schema#",
   schem: "http://schema.org/",
   schema: "http://schema.org/",
-  sh: "http://www.w3.org/ns/shacl#",
   solid: "http://www.w3.org/ns/solid/terms#",
   sp: "http://www.w3.org/ns/pim/space#",
   srs: "https://shaperepo.com/schemas/solidProfile#",
@@ -26,18 +24,22 @@ export const solidProfileContext: LdoJsonldContext = {
     "@id": "http://www.w3.org/ns/solid/terms#account",
     "@type": "@id",
   },
-  countryName: "http://www.w3.org/2006/vcard/ns#country-name",
+  country_name: "http://www.w3.org/2006/vcard/ns#country-name",
   exponent: "http://www.w3.org/ns/auth/cert#exponent",
   fn: "http://www.w3.org/2006/vcard/ns#fn",
   hasAddress: {
     "@id": "http://www.w3.org/2006/vcard/ns#hasAddress",
-    "@type": "@id",
     "@container": "@set",
   },
   hasEmail: {
     "@id": "http://www.w3.org/2006/vcard/ns#hasEmail",
-    "@type": "@id",
     "@container": "@set",
+    "@context": {
+      type: {
+        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "@type": "@vocab",
+      },
+    },
   },
   hasPhoto: {
     "@id": "http://www.w3.org/2006/vcard/ns#hasPhoto",
@@ -45,8 +47,13 @@ export const solidProfileContext: LdoJsonldContext = {
   },
   hasTelephone: {
     "@id": "http://www.w3.org/2006/vcard/ns#hasTelephone",
-    "@type": "@id",
     "@container": "@set",
+    "@context": {
+      type: {
+        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "@type": "@vocab",
+      },
+    },
   },
   img: "http://xmlns.com/foaf/0.1/img",
   inbox: {
@@ -55,7 +62,6 @@ export const solidProfileContext: LdoJsonldContext = {
   },
   key: {
     "@id": "http://www.w3.org/ns/auth/cert#key",
-    "@type": "@id",
     "@container": "@set",
   },
   knows: {
@@ -77,13 +83,13 @@ export const solidProfileContext: LdoJsonldContext = {
   },
   modulus: "http://www.w3.org/ns/auth/cert#modulus",
   name: "http://xmlns.com/foaf/0.1/name",
-  organizationName: "http://www.w3.org/2006/vcard/ns#organization-name",
+  organization_name: "http://www.w3.org/2006/vcard/ns#organization-name",
   origin: {
     "@id": "http://www.w3.org/ns/auth/acl#origin",
     "@type": "@id",
   },
   phone: "http://www.w3.org/2006/vcard/ns#phone",
-  postalCode: "http://www.w3.org/2006/vcard/ns#postal-code",
+  postal_code: "http://www.w3.org/2006/vcard/ns#postal-code",
   preferencesFile: {
     "@id": "http://www.w3.org/ns/pim/space#preferencesFile",
     "@type": "@id",
@@ -105,10 +111,9 @@ export const solidProfileContext: LdoJsonldContext = {
     "@type": "@id",
     "@container": "@set",
   },
-  streetAddress: "http://www.w3.org/2006/vcard/ns#street-address",
+  street_address: "http://www.w3.org/2006/vcard/ns#street-address",
   trustedApp: {
     "@id": "http://www.w3.org/ns/auth/acl#trustedApp",
-    "@type": "@id",
     "@container": "@set",
   },
   type: {
@@ -127,22 +132,7 @@ export const solidProfileContext: LdoJsonldContext = {
   Intl: "http://www.w3.org/2006/vcard/ns#Intl",
   Label: "http://www.w3.org/2006/vcard/ns#Label",
   Parcel: "http://www.w3.org/2006/vcard/ns#Parcel",
-  Person: "http://xmlns.com/foaf/0.1/Person",
-  Postal: "http://www.w3.org/2006/vcard/ns#Postal",
-  Pref: "http://www.w3.org/2006/vcard/ns#Pref",
-  Read: "http://www.w3.org/ns/auth/acl#Read",
-  Work: "http://www.w3.org/2006/vcard/ns#Work",
-  Write: "http://www.w3.org/ns/auth/acl#Write",
-  X400: "http://www.w3.org/2006/vcard/ns#X400",
-  TrustedAppShape: {
-    "@id": "https://shaperepo.com/schemas/solidProfile#TrustedAppShape",
-    "@context": {
-      type: {
-        "@id": "@type",
-      },
-    },
-  },
-  SolidProfileShape: {
+  Person: {
     "@id": "http://xmlns.com/foaf/0.1/Person",
     "@context": {
       type: {
@@ -150,8 +140,31 @@ export const solidProfileContext: LdoJsonldContext = {
       },
     },
   },
+  Person_2: "http://xmlns.com/foaf/0.1/Person",
+  Postal: "http://www.w3.org/2006/vcard/ns#Postal",
+  Pref: "http://www.w3.org/2006/vcard/ns#Pref",
+  Read: "http://www.w3.org/ns/auth/acl#Read",
+  Work: "http://www.w3.org/2006/vcard/ns#Work",
+  Write: "http://www.w3.org/ns/auth/acl#Write",
+  X400: "http://www.w3.org/2006/vcard/ns#X400",
   PhoneNumberShape: {
     "@id": "https://shaperepo.com/schemas/solidProfile#PhoneNumberShape",
+    "@context": {
+      type: {
+        "@id": "@type",
+      },
+    },
+  },
+  AddressShape: {
+    "@id": "https://shaperepo.com/schemas/solidProfile#AddressShape",
+    "@context": {
+      type: {
+        "@id": "@type",
+      },
+    },
+  },
+  TrustedAppShape: {
+    "@id": "https://shaperepo.com/schemas/solidProfile#TrustedAppShape",
     "@context": {
       type: {
         "@id": "@type",
@@ -168,14 +181,6 @@ export const solidProfileContext: LdoJsonldContext = {
   },
   EmailShape: {
     "@id": "https://shaperepo.com/schemas/solidProfile#EmailShape",
-    "@context": {
-      type: {
-        "@id": "@type",
-      },
-    },
-  },
-  AddressShape: {
-    "@id": "https://shaperepo.com/schemas/solidProfile#AddressShape",
     "@context": {
       type: {
         "@id": "@type",

@@ -13,6 +13,10 @@ export interface Container {
   "@id"?: string;
   "@context"?: LdoJsonldContext;
   /**
+   * size of this container
+   */
+  size?: number;
+  /**
    * Date modified
    */
   modified?: string;
@@ -24,11 +28,7 @@ export interface Container {
   /**
    * Defines a Solid Resource
    */
-  contains?: LdSet<{ "@id": string }>;
-  /**
-   * size of this container
-   */
-  size?: number;
+  contains?: LdSet<Resource>;
 }
 
 /**
@@ -40,7 +40,7 @@ export interface Resource {
   /**
    * Any resource on a Solid server
    */
-  type: LdSet<{ "@id": "Resource" }>;
+  type: LdSet<{ "@id": "Resource" } | { "@id": "Resource_2" }>;
   /**
    * Date modified
    */

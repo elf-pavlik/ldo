@@ -21,7 +21,14 @@ export function generateContext(
   const parsedBase: LdoJsonldContext = baseContext
     ? ((JSON.parse(baseContext)["@context"] ?? {}) as LdoJsonldContext)
     : (buildPrefixContext(schema) as LdoJsonldContext);
-  const context = expandTermIris(parsedBase, schema);
+  // The SDK's context can declare prefixes that are not in the LinkML schema's
+  // `prefixes` (such as `xsd`), so they also take part in IRI expansion.
+  const prefixesWithBase = {
+    ...prefixesFromContext(parsedBase),
+    ...schema.prefixes,
+  };
+  const schemaWithPrefixes = { ...schema, prefixes: prefixesWithBase };
+  const context = expandTermIris(parsedBase, schemaWithPrefixes);
 
   // ShEx is no longer part of LDO, so keep its prefix out of the context
   delete context.shex;
@@ -33,7 +40,7 @@ export function generateContext(
 
   Object.keys(schema.classes ?? {}).forEach((className) => {
     context[className] = {
-      "@id": getClassUri(schema, className),
+      "@id": getClassUri(schemaWithPrefixes, className),
       "@context": {
         type: {
           "@id": "@type",
@@ -46,7 +53,8 @@ export function generateContext(
     Object.entries(enumDef.permissible_values ?? {}).forEach(
       ([valueName, valueDef]) => {
         if (!valueDef.meaning) return;
-        const iri = expandIri(valueDef.meaning, schema) ?? valueDef.meaning;
+        const iri =
+          expandIri(valueDef.meaning, schemaWithPrefixes) ?? valueDef.meaning;
         if (!context[valueName]) {
           context[valueName] = { "@id": iri };
         }
@@ -63,6 +71,23 @@ function buildPrefixContext(
   return Object.fromEntries(
     Object.entries(schema.prefixes ?? {}).filter(([, iri]) => !!iri),
   );
+}
+
+function prefixesFromContext(
+  context: LdoJsonldContext,
+): Record<string, string> {
+  const prefixes: Record<string, string> = {};
+  Object.entries(context).forEach(([key, value]) => {
+    if (
+      !key.startsWith("@") &&
+      typeof value === "string" &&
+      /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(value) &&
+      (value.endsWith("/") || value.endsWith("#"))
+    ) {
+      prefixes[key] = value;
+    }
+  });
+  return prefixes;
 }
 
 /**

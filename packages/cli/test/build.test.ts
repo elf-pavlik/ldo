@@ -12,8 +12,9 @@ ex:PersonShape a sh:NodeShape ;
   sh:targetClass foaf:Person ;
   sh:property [
     sh:path rdf:type ;
-    sh:hasValue foaf:Person ;
+    sh:in ( foaf:Person ) ;
     sh:minCount 1 ;
+    sh:maxCount 1 ;
   ], [
     sh:path foaf:knows ;
     sh:node ex:PersonShape ;
@@ -54,9 +55,9 @@ describe("cli build", () => {
       "output/person.typings.ts",
       "utf8",
     );
-    expect(typings).toContain("export interface PersonShape {");
+    expect(typings).toContain("export interface Person {");
     expect(typings).toContain(`type: { "@id": "Person" };`);
-    expect(typings).toContain("knows?: LdSet<PersonShape>;");
+    expect(typings).toContain("knows?: LdSet<Person>;");
 
     const context = await fs.promises.readFile(
       "output/person.context.ts",
@@ -70,7 +71,7 @@ describe("cli build", () => {
       "utf8",
     );
     expect(shapeTypes).toContain(
-      "export const PersonShapeType: ShapeType<PersonShape> = {",
+      "export const PersonShapeType: ShapeType<Person> = {",
     );
   });
 
@@ -133,7 +134,8 @@ classes:
       "linkml/person.linkml.yaml",
       "utf8",
     );
-    expect(linkml).toContain("class_uri: foaf:Person");
-    expect(linkml).toContain("slot_uri: foaf:knows");
+    expect(linkml).toContain("classes:\n  Person:");
+    expect(linkml).toContain("slot_uri: rdf:type");
+    expect(linkml).toContain("range: Person");
   });
 });

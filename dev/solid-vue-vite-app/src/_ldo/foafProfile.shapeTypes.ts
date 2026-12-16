@@ -1,6 +1,6 @@
 import type { ShapeType } from "@ldo/ldo";
 import { foafProfileContext } from "./foafProfile.context";
-import type { FoafProfile } from "./foafProfile.typings";
+import type { Person } from "./foafProfile.typings";
 
 /**
  * =============================================================================
@@ -9,8 +9,8 @@ import type { FoafProfile } from "./foafProfile.typings";
  */
 
 /**
- * FoafProfile ShapeType
+ * Person ShapeType
  */
-export const FoafProfileShapeType: ShapeType<FoafProfile> = {
+export const PersonShapeType: ShapeType<Person> = {
   context: foafProfileContext,
 };

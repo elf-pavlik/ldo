@@ -50,7 +50,7 @@ Create a script to build shapes and convert them into Linked Data Objects. You c
 
 ## Generating a ShapeType
 
-@ldo/cli generates shape types using the SHACL shapes in the "input" folder. Shapes can be written in any RDF serialization (`.ttl`, `.jsonld`, `.nt`, ...), and LinkML schemas (`.yaml`) are accepted as well. If you followed the instructions above, run the following command:
+@ldo/cli generates shape types using the SHACL shapes in the "input" folder. Shapes can be written in any RDF serialization (`.ttl`, `.jsonld`, `.nt`, ...) and are imported into LinkML with the ohi LinkML SDK's SHACL importer; LinkML schemas (`.yaml`) are accepted as well. If you followed the instructions above, run the following command:
 
 ```bash
 npm run build:ldo

@@ -7,17 +7,15 @@ import type { LdoJsonldContext, LdSet } from "@ldo/ldo";
  */
 
 /**
- * FoafProfile Type
+ * Person Type
  */
-export interface FoafProfile {
+export interface Person {
   "@id"?: string;
   "@context"?: LdoJsonldContext;
   /**
    * Defines the node as a Person (from foaf)
    */
-  type: LdSet<{
-    "@id": "Person";
-  }>;
+  type: { "@id": "Person" };
   /**
    * Define a person's name.
    */
@@ -29,5 +27,5 @@ export interface FoafProfile {
   /**
    * A list of WebIds for all the people this user knows.
    */
-  knows?: LdSet<FoafProfile>;
+  knows?: LdSet<Person>;
 }

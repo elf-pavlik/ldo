@@ -9,8 +9,9 @@ acls:Authorization a sh:NodeShape ;
   sh:targetClass acl:Authorization ;
   sh:property [
     sh:path rdf:type ;
-    sh:hasValue acl:Authorization ;
+    sh:in ( acl:Authorization ) ;
     sh:minCount 1 ;
+    sh:maxCount 1 ;
     sh:description "Denotes this as an acl:Authorization" ;
   ], [
     sh:path acl:accessTo ;

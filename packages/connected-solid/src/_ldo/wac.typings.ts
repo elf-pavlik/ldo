@@ -13,14 +13,6 @@ export interface Authorization {
   "@id"?: string;
   "@context"?: LdoJsonldContext;
   /**
-   * An agent is a person, social entity or software identified by a URI, e.g., a WebID denotes an agent
-   */
-  agent?: LdSet<{ "@id": string }>;
-  /**
-   * Denotes a group of agents being given the access permission
-   */
-  agentGroup?: LdSet<{ "@id": string }>;
-  /**
    * The subject of this authorization
    */
   accessTo?: { "@id": string };
@@ -38,11 +30,19 @@ export interface Authorization {
     | { "@id": "Control" }
   >;
   /**
+   * Denotes this as an acl:Authorization
+   */
+  type: { "@id": "Authorization" };
+  /**
    * An agent class is a class of persons or entities identified by a URI.
    */
   agentClass?: LdSet<{ "@id": "AuthenticatedAgent" } | { "@id": "Agent" }>;
   /**
-   * Denotes this as an acl:Authorization
+   * Denotes a group of agents being given the access permission
    */
-  type: { "@id": "Authorization" };
+  agentGroup?: LdSet<{ "@id": string }>;
+  /**
+   * An agent is a person, social entity or software identified by a URI, e.g., a WebID denotes an agent
+   */
+  agent?: LdSet<{ "@id": string }>;
 }

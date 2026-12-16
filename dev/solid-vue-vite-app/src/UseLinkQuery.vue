@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useLinkQuery } from "./ldo";
-import { FoafProfileShapeType } from "./_ldo/foafProfile.shapeTypes";
+import { PersonShapeType } from "./_ldo/foafProfile.shapeTypes";
 
 const profile = useLinkQuery(
-  FoafProfileShapeType,
+  PersonShapeType,
   "https://timbl.solidcommunity.net/profile/card",
   "https://timbl.solidcommunity.net/profile/card#me",
   {

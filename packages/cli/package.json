@@ -42,6 +42,7 @@
   "dependencies": {
     "@ldo/ldo": "^1.0.0-alpha.53",
     "@ldo/schema-converter-linkml": "^1.0.0-alpha.53",
+    "@neverblink/linkml": "^0.19.2",
     "camelcase": "^9.0.0",
     "commander": "^9.3.0",
     "ejs": "^3.1.8",
@@ -50,10 +51,8 @@
     "prettier": "^3.0.3",
     "prompts": "^2.4.2",
     "rdf-dereference-store": "^1.4.0",
-    "rdf-namespaces": "^1.13.1",
     "ts-morph": "^24.0.0",
-    "type-fest": "^2.19.0",
-    "yaml": "^2.9.0"
+    "type-fest": "^2.19.0"
   },
   "files": [
     "dist",

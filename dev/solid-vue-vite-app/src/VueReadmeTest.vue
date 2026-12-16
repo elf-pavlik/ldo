@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { ref, watch } from "vue";
-import { FoafProfileShapeType } from "./_ldo/foafProfile.shapeTypes";
+import { PersonShapeType } from "./_ldo/foafProfile.shapeTypes";
 import { useSubject, useResource } from "./ldo";
 
 const personUri = ref<string>("");
-const subject = useSubject(FoafProfileShapeType, personUri);
+const subject = useSubject(PersonShapeType, personUri);
 const resource = useResource(personUri);
 // TODO show how to use subscription to resources
 

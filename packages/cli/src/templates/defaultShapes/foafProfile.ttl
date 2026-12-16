@@ -15,8 +15,9 @@ ex:FoafProfile a sh:NodeShape ;
   rdfs:comment "A profile of a person" ;
   sh:property [
     sh:path rdf:type ;
-    sh:hasValue foaf:Person ;
+    sh:in ( foaf:Person ) ;
     sh:minCount 1 ;
+    sh:maxCount 1 ;
     sh:description "Defines the node as a Person (from foaf)" ;
   ], [
     sh:path foaf:name ;
